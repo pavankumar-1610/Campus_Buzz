@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features — Campusbuzz</title>
+    <meta name="description" content="Campusbuzz Features">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Public Sans', sans-serif;
+            background: #f5faff;
+        }
+
+        .main-content {
+            transition: all 0.3s ease;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 1rem;
+            border: 1px solid #e5eaf1;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 132, 255, 0.05);
+            transition: 0.25s ease;
+        }
+        .feature-card:hover {
+            box-shadow: 0 8px 20px rgba(0, 132, 255, 0.12);
+            transform: translateY(-4px);
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0 !important;
+            }
+        }
+
+        /* Theme switcher styles (blue / black) */
+        :root{
+            --cb-bg: #f8fafc;
+            --cb-panel: #ffffff;
+            --cb-text: #1f2937;
+            --cb-muted: #6b7280;
+            --cb-primary: #1e3a8a;
+        }
+        body.theme-black{
+            --cb-bg: #0b0b0f;
+            --cb-panel: #0f1724;
+            --cb-text: #e5e7eb;
+            --cb-muted: #9ca3af;
+            --cb-primary: #111827;
+            background-color: var(--cb-bg) !important;
+            color: var(--cb-text) !important;
+        }
+        body.theme-black .bg-white{ background-color: var(--cb-panel) !important; }
+        body.theme-black .text-gray-700, body.theme-black .text-gray-800, body.theme-black .text-gray-900 { color: var(--cb-text) !important; }
+        body.theme-black .border-gray-200 { border-color: rgba(255,255,255,0.06) !important; }
+        /* Additional dark overrides to cover custom classes and gradients */
+    body.theme-black .text-gray-600, body.theme-black .text-gray-500 { color: var(--cb-muted) !important; }
+    body.theme-black .text-gray-800, body.theme-black .text-gray-900 { color: var(--cb-text) !important; }
+    body.theme-black .bg-white{ background-color: var(--cb-panel) !important; }
+    body.theme-black .feature-card, body.theme-black .stat-card { background-color: var(--cb-panel) !important; border-color: rgba(255,255,255,0.04) !important; box-shadow: none !important; }
+    body.theme-black .skyblue-bg, body.theme-black .light-skyblue-bg { background-color: rgba(255,255,255,0.02) !important; }
+    body.theme-black .skyblue-text { color: var(--cb-text) !important; }
+    /* Generic override for Tailwind gradient utilities used on hero/cards */
+    body.theme-black .bg-gradient-to-r, body.theme-black[class*="from-sky-"], body.theme-black[class*="to-blue-"] { background-image: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)) !important; }
+    /* Make light borders subtle in dark */
+    body.theme-black .border-sky-100, body.theme-black .border-gray-100, body.theme-black .border-sky-200, body.theme-black .border-gray-200 { border-color: rgba(255,255,255,0.04) !important; }
+    /* Navbar dark overrides */
+    body.theme-black nav { background-color: var(--cb-panel) !important; border-color: rgba(255,255,255,0.04) !important; }
+    body.theme-black nav a { color: var(--cb-text) !important; }
+    body.theme-black nav a:hover { color: #60a5fa !important; }
+    body.theme-black #mobile-menu { background-color: var(--cb-panel) !important; border-color: rgba(255,255,255,0.04) !important; }
+    /* small helpers for collapse button color (match home) */
+    .skyblue-text { color: #1DA1F2; }
+    .skyblue-bg { background-color: #1DA1F2; }
+    .skyblue-bg:hover { background-color: #1490e6; }
+    /* responsive logo helpers */
+    .logo-wrap {
+        width:48px;
+        height:48px;
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        padding:6px;
+        border-radius:12px;
+        overflow:hidden;
+        background: #ffffff;
+        border: 2px solid rgba(29,161,242,0.12);
+        box-shadow: 0 6px 16px rgba(13,70,161,0.04);
+        box-sizing: border-box;
+    }
+    .logo-wrap img.logo-img {
+        display:block;
+        width:32px;
+        height:32px;
+        max-width:32px;
+        max-height:32px;
+        object-fit:cover;
+        border-radius:50%;
+    }
+    body.theme-black .logo-wrap { border-color: transparent; box-shadow: 0 6px 20px rgba(0,0,0,0.6); }
+    /* collapse button default (light mode): blue background, white chevron */
+    .sidebar .sidebar-collapse-btn { background-color: #1DA1F2; color: #fff; }
+    .sidebar .sidebar-collapse-btn #collapse-icon { color: #fff; }
+    /* dark mode: subtle button, chevron matches team initials color */
+    body.theme-black .sidebar .sidebar-collapse-btn { background-color: transparent !important; box-shadow: none !important; }
+    body.theme-black .sidebar .sidebar-collapse-btn #collapse-icon { color: #1DA1F2 !important; }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+    <!-- Top Navbar -->
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <!-- Logo and Navigation -->
+                <div class="flex items-center space-x-8">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-2">
+                        <div class="logo-wrap rounded-lg">
+                            <img src="assets/cammbuzz.jpg" alt="CB" class="logo-img">
+                        </div>
+                        <span class="text-xl font-semibold text-gray-800">Campusbuzz</span>
+                    </div>
+
+                    <!-- Desktop Navigation -->
+                    <div class="hidden md:flex items-center space-x-6">
+                        <a href="home.html" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">
+                            Home
+                        </a>
+                        <a href="features.html" class="text-blue-600 border-b-2 border-blue-600 px-3 py-2 text-sm font-medium">
+                            Features
+                        </a>
+                        <a href="team.html" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">
+                            Team
+                        </a>
+                        <a href="blogs.html" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">
+                            Blogs
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right section -->
+                <div class="flex items-center space-x-4">
+                    <!-- Mobile menu button -->
+                    <button id="mobile-menu-toggle" class="md:hidden text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+
+                    <button id="theme-toggle" class="text-gray-500 hover:text-blue-500" aria-label="Toggle theme">
+                        <i id="theme-toggle-icon" class="fas fa-sun"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <a href="home.html" class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">
+                        Home
+                    </a>
+                    <a href="features.html" class="text-blue-600 bg-blue-50 block px-3 py-2 text-base font-medium">
+                        Features
+                    </a>
+                    <a href="team.html" class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">
+                        Team
+                    </a>
+                    <a href="blogs.html" class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">
+                        Blogs
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="main-content">
+
+        <!-- Page Content -->
+        <main class="p-6">
+
+            <!-- Hero -->
+            <div class="bg-gradient-to-r from-sky-50 to-blue-50 rounded-xl p-10 mb-10">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Campusbuzz Features</h1>
+            </div>
+
+            <!-- Cards grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Card 1 -->
+                <div class="feature-card">
+                    <img src="assets/jobs.jpg" class="w-full h-56 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Jobs</h3>
+                        <p class="text-gray-600 mb-4">Get Discover internships, freelance gigs, and full-time job openings tailored to your academic profile and skillset. Our smart matching system recommends the most relevant opportunities so you don’t waste time searching. Get notified instantly when new roles that fit your interests are posted.</p>
+                      
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="feature-card">
+                    <img src="assets/Campus Q&A.jpg" class="w-full h-56 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Campus Q&A</h3>
+                        <p class="text-gray-600 mb-4">A collaborative space where students can ask and answer questions related to academics, campus issues, exams, placements, and student life. Gain insights from seniors, peers, and experts who have real experience. Every query becomes a shared learning opportunity for the entire community.</p>
+                       
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="feature-card">
+                    <img src="assets/Alumni.jpg" class="w-full h-56 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Alumni</h3>
+                        <p class="text-gray-600 mb-4">Connect with alumni from your college or field who are now working in top companies or pursuing higher studies worldwide. Seek career guidance, placement tips, project advice, or motivation from those who once stood where you are. Build long-term professional relationships that matter.</p>
+                       
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="feature-card">
+                    <img src="assets/Prep.jpg" class="w-full h-56 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Prep</h3>
+                        <p class="text-gray-600 mb-4">Access organized study resources, mock tests, previous papers, and expert guidance for exams like JEE, GATE, CAT, and campus placements. Each resource is curated to help you study smarter and save time. Stay exam-ready with structured preparation paths and daily practice modules.</p>
+                      
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="feature-card">
+                    <img src="assets/Mentors1.jpg" class="w-full h-56 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Mentor</h3>
+                        <p class="text-gray-600 mb-4">Book one-on-one sessions with verified mentors from IITs, NITs, and leading companies. Get personalized help with academics, skill development, career choices, and interview preparation. Learn directly from experienced professionals who guide you step-by-step.</p>
+                       
+                    </div>
+                </div>
+
+                 <!-- Card 6 -->
+                <div class="feature-card">
+                    <img src="assets/Learnly.jpg" class="w-full h-56 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Learnly</h3>
+                        <p class="text-gray-600 mb-4">Master concepts quickly through short, crisp, micro-learning lessons designed for busy students. Each module simplifies complex topics into easy-to-understand content. Learn at your own pace while steadily improving your skills and knowledge.</p>
+                       
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="feature-card">
+                    <img src="assets/Competition.jpg" class="w-full h-56 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Competition</h3>
+                        <p class="text-gray-600 mb-4">Participate in contests, challenges, hackathons, and creative competitions that test your skills and talents. Earn badges, certificates, rewards, and recognition on leaderboards. Compete with students across campuses and build a strong portfolio.</p>
+                       
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="feature-card">
+                    <img src="assets/Akshara (AI Bot).jpg" class="w-full h-56 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Akshara (AI Bot)</h3>
+                        <p class="text-gray-600 mb-4">An intelligent AI assistant built to guide you throughout the platform. Akshara answers questions, suggests resources, and helps you find exactly what you need instantly. It’s like having a personal support system available 24/7.</p>
+                       
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="feature-card">
+                    <img src="assets/College Predictor.jpg" class="w-full h-56 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">College Predictor</h3>
+                        <p class="text-gray-600 mb-4">A smart tool for JEE aspirants that analyzes rank, preferences, and historical cutoffs to suggest suitable colleges and branches. Make well-informed decisions based on accurate insights. It helps students avoid confusion and confidently plan their academic future.</p>
+                      
+                    </div>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="feature-card">
+                    <img src="assets/Marketplace.jpg" class="w-full h-56 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Marketplace</h3>
+                        <p class="text-gray-600 mb-4">A dedicated peer-to-peer marketplace where students can buy, sell, or exchange books, gadgets, accessories, and study materials. Everything stays within the campus community for safety and trust. Save money and help others by giving unused items a new life.</p>
+                      
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileMenuToggle && mobileMenu) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (mobileMenu && mobileMenuToggle && !mobileMenu.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+
+            // Close mobile menu when clicking on a link
+            const mobileNavLinks = mobileMenu ? mobileMenu.querySelectorAll('a') : [];
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+
+    <script>
+        (function(){
+            function setTheme(theme){
+                if(theme==='black'){ document.body.classList.add('theme-black'); var ico=document.getElementById('theme-toggle-icon'); if(ico){ ico.classList.remove('fa-sun'); ico.classList.add('fa-moon'); } }
+                else{ document.body.classList.remove('theme-black'); var ico=document.getElementById('theme-toggle-icon'); if(ico){ ico.classList.remove('fa-moon'); ico.classList.add('fa-sun'); } }
+                try{ localStorage.setItem('campusbuzz-theme', theme); }catch(e){}
+            }
+            document.addEventListener('DOMContentLoaded', function(){ var saved = localStorage.getItem('campusbuzz-theme') || 'blue'; setTheme(saved); var btn=document.getElementById('theme-toggle'); if(btn){ btn.addEventListener('click', function(){ var current = document.body.classList.contains('theme-black') ? 'black' : 'blue'; setTheme(current==='black' ? 'blue' : 'black'); }); } });
+        })();
+    </script>
+
+</body>
+</html>

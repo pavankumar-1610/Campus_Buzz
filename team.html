@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_self">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team — Campusbuzz</title>
+  <meta name="description" content="Team — Campusbuzz">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#1DA1F2",
+            secondary: "#8592a3",
+            success: "#71dd37",
+            danger: "#ff3e1d",
+            warning: "#ffab00",
+            info: "#03c3ec",
+            dark: "#233446",
+            light: "#f5f5f9"
+          },
+          fontFamily: {
+            'sans': ['Public Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Public Sans', sans-serif; }
+    .main-content { transition: all 0.3s ease; }
+    
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      
+      .main-content {
+        margin-left: 0 !important;
+      }
+    }
+    /* Theme switcher styles (blue / black) */
+    :root{ --cb-bg: #f8fafc; --cb-panel: #ffffff; --cb-text: #1f2937; --cb-muted: #6b7280; --cb-primary: #1e3a8a; }
+    body.theme-black{ --cb-bg:#0b0b0f; --cb-panel:#0f1724; --cb-text:#e5e7eb; --cb-muted:#9ca3af; --cb-primary:#111827; background-color:var(--cb-bg)!important; color:var(--cb-text)!important; }
+    body.theme-black .bg-white{ background-color:var(--cb-panel)!important }
+    body.theme-black .text-gray-700, body.theme-black .text-gray-800, body.theme-black .text-gray-900{ color:var(--cb-text)!important }
+    body.theme-black .border-gray-200{ border-color: rgba(255,255,255,0.06) !important }
+    /* Team table rows (hover) */
+    body.theme-black #teamTableBody tr:hover { background-color: rgba(255,255,255,0.02) !important; }
+    body.theme-black #teamTableBody tr:hover td, body.theme-black #teamTableBody tr:hover a { color: #f3f4f6 !important; }
+    /* Navbar dark overrides */
+    body.theme-black nav { background-color: var(--cb-panel) !important; border-color: rgba(255,255,255,0.04) !important; }
+    body.theme-black nav a { color: var(--cb-text) !important; }
+    body.theme-black nav a:hover { color: #60a5fa !important; }
+    body.theme-black #mobile-menu { background-color: var(--cb-panel) !important; border-color: rgba(255,255,255,0.04) !important; }
+    .skyblue-text { color: #1DA1F2; }
+    .skyblue-bg { background-color: #1DA1F2; }
+    .skyblue-bg:hover { background-color: #1490e6; }
+  /* responsive logo helpers */
+  .logo-wrap {
+    width:48px;
+    height:48px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:6px;
+    border-radius:12px;
+    overflow:hidden;
+    background: #ffffff;
+    border: 2px solid rgba(29,161,242,0.12);
+    box-shadow: 0 6px 16px rgba(13,70,161,0.04);
+    box-sizing: border-box;
+  }
+  .logo-wrap img.logo-img {
+    display:block;
+    width:32px;
+    height:32px;
+    max-width:32px;
+    max-height:32px;
+    object-fit:cover;
+    border-radius:50%;
+  }
+  body.theme-black .logo-wrap { border-color: transparent; box-shadow: 0 6px 20px rgba(0,0,0,0.6); }
+    /* collapse button default (light mode): blue background, white chevron */
+    .sidebar .sidebar-collapse-btn { background-color: #1DA1F2; color: #fff; }
+    .sidebar .sidebar-collapse-btn #collapse-icon { color: #fff; }
+    /* dark mode: subtle button, chevron matches team initials color */
+    body.theme-black .sidebar .sidebar-collapse-btn { background-color: transparent !important; box-shadow: none !important; }
+    body.theme-black .sidebar .sidebar-collapse-btn #collapse-icon { color: #1DA1F2 !important; }
+  </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+
+    <!-- Top Navbar -->
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <!-- Logo and Navigation -->
+                <div class="flex items-center space-x-8">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-2">
+                        <div class="logo-wrap rounded-lg">
+                            <img src="assets/cammbuzz.jpg" alt="CB" class="logo-img">
+                        </div>
+                        <span class="text-xl font-semibold text-gray-800">Campusbuzz</span>
+                    </div>
+
+                    <!-- Desktop Navigation -->
+                    <div class="hidden md:flex items-center space-x-6">
+                        <a href="home.html" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">
+                            Home
+                        </a>
+                        <a href="features.html" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">
+                            Features
+                        </a>
+                        <a href="team.html" class="text-blue-600 border-b-2 border-blue-600 px-3 py-2 text-sm font-medium">
+                            Team
+                        </a>
+                        <a href="blogs.html" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">
+                            Blogs
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right section -->
+                <div class="flex items-center space-x-4">
+                    <!-- Mobile menu button -->
+                    <button id="mobile-menu-toggle" class="md:hidden text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+
+                    <button id="theme-toggle" class="text-gray-500 hover:text-gray-700" aria-label="Toggle theme">
+                        <i id="theme-toggle-icon" class="fas fa-sun"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <a href="home.html" class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">
+                        Home
+                    </a>
+                    <a href="features.html" class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">
+                        Features
+                    </a>
+                    <a href="team.html" class="text-blue-600 bg-blue-50 block px-3 py-2 text-base font-medium">
+                        Team
+                    </a>
+                    <a href="blogs.html" class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">
+                        Blogs
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="main-content">
+
+    <!-- CONTENT -->
+  <main class="p-4 md:p-6">
+
+    <!-- Hero -->
+    <div class="bg-gradient-to-r from-sky-50 to-blue-50 rounded-xl p-10 mb-10">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">Campusbuzz Team</h1>
+    </div>
+
+  <!-- ✅ Team Table -->
+  <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4 md:p-6">
+  <div class="overflow-x-auto -mx-4 md:mx-0">
+      <div class="inline-block min-w-full align-middle px-4 md:px-0">
+        <table class="min-w-full border-collapse">
+          <thead>
+            <tr class="text-left text-gray-500 text-xs md:text-sm border-b">
+              <th class="py-3 px-2 md:px-4 font-medium">NAME</th>
+              <th class="py-3 px-2 md:px-4 font-medium">ROLE</th>
+              <th class="py-3 px-2 md:px-4 font-medium">LINKEDIN</th>
+            </tr>
+          </thead>
+
+          <tbody class="text-gray-700" id="teamTableBody">
+            <!-- ✅ Dynamic Team Rows will be populated here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Member Modal -->
+  <div id="addMemberModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+    <div class="bg-white rounded-xl shadow-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
+      <!-- Modal Header -->
+      <div class="flex justify-between items-center p-6 border-b border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-800">Add New Team Member</h3>
+        <button 
+          onclick="closeAddMemberModal()"
+          class="text-gray-400 hover:text-gray-600 transition"
+        >
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+
+      <!-- Modal Form -->
+      <form id="addMemberForm" class="p-6 space-y-4">
+        <!-- Name -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+          <input 
+            type="text" 
+            id="memberName"
+            required
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+            placeholder="Enter full name"
+          >
+        </div>
+
+        <!-- Role -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Role</label>
+          <select 
+            id="memberRole"
+            required
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+          >
+            <option value="">Select a role</option>
+            <option value="Full Stack Intern">Full Stack Intern</option>
+            <option value="Frontend Developer">Frontend Developer</option>
+            <option value="Backend Developer">Backend Developer</option>
+            <option value="UI/UX Designer">UI/UX Designer</option>
+            <option value="Project Manager">Project Manager</option>
+            <option value="Team Lead">Team Lead</option>
+            <option value="Mentor">Mentor</option>
+          </select>
+        </div>
+
+        <!-- LinkedIn URL -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">LinkedIn Profile URL</label>
+          <input 
+            type="url" 
+            id="memberLinkedIn"
+            required
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+            placeholder="https://linkedin.com/in/username"
+          >
+        </div>
+
+        <!-- Email (Optional) -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Email (Optional)</label>
+          <input 
+            type="email" 
+            id="memberEmail"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+            placeholder="Enter email address"
+          >
+        </div>
+
+        <!-- Form Actions -->
+        <div class="flex space-x-3 pt-4">
+          <button 
+            type="button"
+            onclick="closeAddMemberModal()"
+            class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium"
+          >
+            Cancel
+          </button>
+          <button 
+            type="submit"
+            class="flex-1 px-4 py-2 bg-sky-500 text-white rounded-lg hover:bg-sky-600 transition font-medium"
+          >
+            Add Member
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Team data array
+  const teamMembers = [
+    { name: "Pavan Kumar Vedireswarapu", role: "Full Stack Intern", linkedin: "https://www.linkedin.com/in/pavan-vedireswarapu/", initials: "PV" },
+  { name: "Ceelasagaram Srivani", role: "Full Stack Intern", linkedin: "https://tinyurl.com/379z49kh", initials: "CS" },
+  { name: "Duryodhanula Devi Chandu", role: "Full Stack Intern", linkedin: "http://www.linkedin.com/in/chandu-duryodhanula", initials: "DD" },
+  { name: "Riya Kumari", role: "Full Stack Intern", linkedin: "https://www.linkedin.com/in/riya-kumari-b1b7b224a", initials: "RK" },
+  { name: "Kavya Singh", role: "Full Stack Intern", linkedin: "https://www.linkedin.com/in/kavya-singh-168488327", initials: "KS" },
+  { name: "Nenawath Pavani", role: "Full Stack Intern", linkedin: "https://www.linkedin.com/in/nenavath-pavani-339687323?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B7RujsVWuTSeSDjzliDEF7g%3D%3D", initials: "NP" },
+  { name: "Tarra Nikhitha", role: "Full Stack Intern", linkedin: "https://www.linkedin.com/in/tarranikhitha/", initials: "TN" },
+  { name: "Angothu Gopichand", role: "Full Stack Intern", linkedin: "https://www.linkedin.com/in/gopichand-angothu-a0a231324?utm_source", initials: "AG" },
+  { name: "Sapavath Jeevana", role: "Full Stack Intern", linkedin: "https://www.linkedin.com/in/jeevana-sapavath-6345a5281", initials: "SJ" },
+  { name: "Boda Salmon Naik", role: "Full Stack Intern", linkedin: "https://www.linkedin.com/in/salmon-naik-boda", initials: "BS" },
+    // Added sample members below (you can edit these)
+  
+  // User requested additional members
+  { name: "S Bharath", role: "Full Stack Intern", linkedin: "https://www.linkedin.com/in/bharath-siripurapu-896a8a336?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app", initials: "SB" },
+  { name: "Goutham Karamtoth", role: "Full Stack Intern", linkedin: "https://www.linkedin.com/in/goutham-nayak-k/", initials: "GK" },
+  { name: "Ravi Anshu", role: "Full Stack Intern", linkedin: "https://www.linkedin.com/in/ravi-anshu/", initials: "RA" },
+  { name: "Sai Vignesh", role: "Full Stack Intern", linkedin: "https://www.linkedin.com/in/sai-vignesh21/", initials: "SV" },
+  { name: "Guguloth Hemanth", role: "Full Stack Intern", linkedin: "https://www.linkedin.com/in/hemanth-guguloth/", initials: "GH" },
+  { name: "Rathlavath Omprakash", role: "Full Stack Intern", linkedin: "https://www.linkedin.com/in/om-prakash-rathlavath-8b705726a?utm_source=share_via&utm_content=profile&utm_medium=member_ios", initials: "RO" },
+  // Members without LinkedIn (moved to bottom)
+  { name: "Suman Kumar", role: "Full Stack Intern", linkedin: " ", initials: "SK" },
+  { name: "Abhiram Nayak", role: "Full Stack Intern", linkedin: " ", initials: "AK" },
+  { name: "Raj Kumar", role: "Full Stack Intern", linkedin: " ", initials: "RK" },
+  { name: "Devi Priyanka", role: "Full Stack Intern", linkedin: " ", initials: "DP" },
+  { name: "Poojitha", role: "Full Stack Intern", linkedin: " ", initials: "P" },
+  { name: "Siri Bhathrika", role: "Full Stack Intern", linkedin: " ", initials: "SB" },
+  { name: "Sindhu Keerthana", role: "Full Stack Intern", linkedin: " ", initials: "SK" }
+  ];
+
+  // Function to render team members
+  function renderTeamMembers() {
+    const tableBody = document.getElementById('teamTableBody');
+    tableBody.innerHTML = teamMembers.map(member => `
+      <tr class="border-b hover:bg-gray-50 transition">
+        <td class="py-3 md:py-4 px-2 md:px-4">
+          <div class="flex items-center space-x-2 md:space-x-3">
+            <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-sky-100 text-sky-600 font-semibold flex items-center justify-center text-xs md:text-sm">
+              ${member.initials}
+            </div>
+            <span class="font-medium text-sm md:text-base">${member.name}</span>
+          </div>
+        </td>
+        <td class="py-3 md:py-4 px-2 md:px-4 text-sm md:text-base">${member.role}</td>
+        <td class="py-3 md:py-4 px-2 md:px-4">
+          <a href="${member.linkedin}" target="_blank" 
+             class="text-sky-600 hover:text-sky-800 font-medium text-sm md:text-base flex items-center">
+            <i class="fab fa-linkedin mr-2"></i>
+            View Profile  
+          </a>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  // Modal functions
+  function openAddMemberModal() {
+    document.getElementById('addMemberModal').classList.remove('hidden');
+    document.getElementById('addMemberForm').reset();
+  }
+
+  function closeAddMemberModal() {
+    document.getElementById('addMemberModal').classList.add('hidden');
+  }
+
+  // Form submission handler
+  document.getElementById('addMemberForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('memberName').value;
+    const role = document.getElementById('memberRole').value;
+    const linkedin = document.getElementById('memberLinkedIn').value;
+    
+    // Generate initials from name
+    const initials = name.split(' ').map(word => word[0]).join('').toUpperCase();
+    
+    // Add new member to the array
+    teamMembers.push({
+      name: name,
+      role: role,
+      linkedin: linkedin,
+      initials: initials
+    });
+    
+    // Re-render the table
+    renderTeamMembers();
+    
+    // Close modal and show success message
+    closeAddMemberModal();
+    
+    // Show success notification
+    showNotification('Team member added successfully!');
+  });
+
+  // Notification function
+  function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+    notification.textContent = message;
+    
+    document.body.appendChild(notification);
+    
+    // Animate in
+    setTimeout(() => {
+      notification.classList.remove('translate-x-full');
+    }, 100);
+    
+    // Animate out and remove
+    setTimeout(() => {
+      notification.classList.add('translate-x-full');
+      setTimeout(() => {
+        document.body.removeChild(notification);
+      }, 300);
+    }, 3000);
+  }
+
+  // Close modal when clicking outside
+  document.getElementById('addMemberModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeAddMemberModal();
+    }
+  });
+
+  // Initialize the table
+  document.addEventListener('DOMContentLoaded', function() {
+    renderTeamMembers();
+  });
+</script>
+
+<style>
+  /* Smooth transitions for modal */
+  #addMemberModal {
+    transition: opacity 0.3s ease;
+  }
+  
+  /* Custom scrollbar for modal */
+  #addMemberModal > div {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+  }
+  
+  #addMemberModal > div::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  #addMemberModal > div::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+  }
+  
+  #addMemberModal > div::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+  
+  #addMemberModal > div::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+</style>
+
+  </div>
+
+  <!-- JS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuToggle && mobileMenu) {
+            mobileMenuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (mobileMenu && mobileMenuToggle && !mobileMenu.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileNavLinks = mobileMenu ? mobileMenu.querySelectorAll('a') : [];
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    });
+  </script>
+
+  <script>
+    (function(){
+      function setTheme(theme){
+        if(theme==='black'){ document.body.classList.add('theme-black'); var ico=document.getElementById('theme-toggle-icon'); if(ico){ ico.classList.remove('fa-sun'); ico.classList.add('fa-moon'); } }
+        else{ document.body.classList.remove('theme-black'); var ico=document.getElementById('theme-toggle-icon'); if(ico){ ico.classList.remove('fa-moon'); ico.classList.add('fa-sun'); } }
+        try{ localStorage.setItem('campusbuzz-theme', theme); }catch(e){}
+      }
+      document.addEventListener('DOMContentLoaded', function(){ var saved = localStorage.getItem('campusbuzz-theme') || 'blue'; setTheme(saved); var btn=document.getElementById('theme-toggle'); if(btn){ btn.addEventListener('click', function(){ var current = document.body.classList.contains('theme-black') ? 'black' : 'blue'; setTheme(current==='black' ? 'blue' : 'black'); }); } });
+    })();
+  </script>
+
+</body>
+</html>
